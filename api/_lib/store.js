@@ -40,8 +40,9 @@ function memExec(args) {
   }
 }
 
-const url = () => env('UPSTASH_REDIS_REST_URL');
-const token = () => env('UPSTASH_REDIS_REST_TOKEN');
+// The Vercel Marketplace integration names these KV_REST_API_*; a manual Upstash setup uses UPSTASH_REDIS_REST_*.
+const url = () => env('UPSTASH_REDIS_REST_URL') || env('KV_REST_API_URL');
+const token = () => env('UPSTASH_REDIS_REST_TOKEN') || env('KV_REST_API_TOKEN');
 const persistent = () => Boolean(url() && token());
 
 async function remote(path, body) {

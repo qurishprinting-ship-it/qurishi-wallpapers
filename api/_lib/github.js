@@ -15,8 +15,24 @@ function assertSafePath(p) {
   return p;
 }
 
+// Removes common copy/paste mistakes: spaces, line breaks, quotes, "GITHUB_TOKEN=" or "Bearer " prefixes.
+function cleanToken(v) {
+  return String(v || '')
+    .replace(/[\s\u200B-\u200D\uFEFF"'`]/g, '')
+    .replace(/^GITHUB_TOKEN=/i, '')
+    .replace(/^(?:Bearer|token)(?=github_pat_|ghp_)/i, '');
+}
+
+// Explains a rejected token without ever revealing any secret part of it.
+function rejectedTokenMessage(token) {
+  const shape = token.startsWith('github_pat_') || token.startsWith('ghp_')
+    ? `format looks right, ${token.length} characters; it is expired, revoked or copied incompletely`
+    : `value does not start with github_pat_, ${token.length} characters; it is not a GitHub token`;
+  return `GitHub error 401: GitHub rejected GITHUB_TOKEN (${shape})`;
+}
+
 function cfg() {
-  const c = { owner: env('GITHUB_OWNER'), repo: env('GITHUB_REPO'), branch: env('GITHUB_BRANCH', 'main'), token: env('GITHUB_TOKEN') };
+  const c = { owner: env('GITHUB_OWNER'), repo: env('GITHUB_REPO'), branch: env('GITHUB_BRANCH', 'main'), token: cleanToken(env('GITHUB_TOKEN')) };
   if (!c.owner || !c.repo || !c.token) throw new HttpError(503, 'GitHub is not configured (GITHUB_OWNER, GITHUB_REPO, GITHUB_TOKEN)');
   if (!/^[\w.-]+$/.test(c.owner) || !/^[\w.-]+$/.test(c.repo) || !/^[\w./-]+$/.test(c.branch)) throw new HttpError(503, 'Invalid GitHub configuration');
   return c;
@@ -63,7 +79,7 @@ async function gh(method, path, body, { accept = 'application/vnd.github+json', 
     }
     if (res.status >= 500) { lastErr = new HttpError(502, 'GitHub is temporarily unavailable'); await sleep(400 * 2 ** attempt); continue; }
     const text = await res.text().catch(() => '');
-    const err = new HttpError(res.status === 401 || res.status === 403 ? 502 : res.status, `GitHub error ${res.status}`);
+    const err = new HttpError(res.status === 401 || res.status === 403 ? 502 : res.status, res.status === 401 ? rejectedTokenMessage(c.token) : `GitHub error ${res.status}`);
     err.github = text.slice(0, 300);
     throw err;
   }
@@ -145,4 +161,4 @@ async function readFile(path) {
 
 const configured = () => Boolean(env('GITHUB_OWNER') && env('GITHUB_REPO') && env('GITHUB_TOKEN'));
 
-module.exports = { assertSafePath, updateRepo, readDataJson, readFile, configured, SAFE_PATH };
+module.exports = { cleanToken, rejectedTokenMessage, assertSafePath, updateRepo, readDataJson, readFile, configured, SAFE_PATH };
