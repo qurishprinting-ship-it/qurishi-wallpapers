@@ -67,7 +67,7 @@ def main():
     # New files first, in natural filename order (C-82 before C-81, C-10 before C-9).
     def natural_key(value):
         import re
-        return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\\d+)", value)]
+        return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\d+)", value)]
     new_records = []
     for k in sorted(new, key=lambda k: natural_key(k[1]), reverse=True):
         cat, id_ = k
