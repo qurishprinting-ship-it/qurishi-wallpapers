@@ -139,3 +139,180 @@ footer a{color:var(--gold-light)}
 @media (max-width:420px){.logo-sub{display:none}#site-header{padding-inline:12px}.card-body{padding:8px 10px 10px}.btn-whatsapp{font-size:.82rem;padding-inline:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .gcol .card{margin:0}
+
+/* ===== Qurishi Premium Blue Glass theme ===== */
+:root{
+  --primary:#1677d2;
+  --primary-rgb:22 119 210;
+  --on-primary:#f7fbff;
+  --accent-d:#65baff;
+  --accent-d-rgb:101 186 255;
+  --accent-d-hi:#b9e2ff;
+  --accent-l:#1267b5;
+  --accent-l-rgb:18 103 181;
+  --accent-l-hi:#5ab4ff;
+  --radius:18px;
+  --gap:14px;
+  --bg:#061426;
+  --bg-surface:rgba(12,35,61,.72);
+  --bg-card:rgba(17,48,79,.58);
+  --border:rgba(116,190,255,.22);
+  --border-hover:rgba(125,202,255,.62);
+  --text:#edf7ff;
+  --text-sub:#b5cde2;
+  --text-muted:#829db7;
+  --btn-bg:linear-gradient(135deg,#1677d2,#15549b);
+  --btn-text:#fff;
+  --tab-bg:rgba(53,125,187,.14);
+  --tab-text:#c6e4ff;
+  --modal-bg:rgba(2,10,22,.92);
+  --header-bg:rgba(5,20,38,.78);
+  --shadow-card:0 10px 30px rgba(0,8,22,.26);
+  --shadow-hover:0 18px 44px rgba(0,10,28,.42);
+  --skeleton:rgba(120,190,245,.09);
+}
+[data-theme="light"]{
+  --bg:#eaf3fb;
+  --bg-surface:rgba(255,255,255,.76);
+  --bg-card:rgba(255,255,255,.78);
+  --border:rgba(27,105,171,.18);
+  --border-hover:rgba(27,120,198,.48);
+  --text:#102b46;
+  --text-sub:#45627e;
+  --text-muted:#69829a;
+  --tab-text:#315a7e;
+  --header-bg:rgba(238,247,255,.82);
+  --modal-bg:rgba(5,22,42,.88);
+  --shadow-card:0 8px 26px rgba(30,75,115,.10);
+  --shadow-hover:0 16px 38px rgba(25,75,120,.18);
+  --skeleton:rgba(30,100,160,.08);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(28,125,207,.22),transparent 36%),
+    radial-gradient(ellipse at 88% 18%,rgba(50,157,232,.13),transparent 34%),
+    linear-gradient(145deg,#061426 0%,#091d35 48%,#07172b 100%);
+  background-attachment:fixed;
+}
+body::before{display:none}
+[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(72,160,225,.16),transparent 38%),
+    radial-gradient(ellipse at 90% 12%,rgba(115,190,240,.14),transparent 35%),
+    linear-gradient(145deg,#edf6fd,#e5f0fa 55%,#f5f9fd);
+  background-attachment:fixed;
+}
+#site-header{
+  border:1px solid rgba(135,199,247,.13);
+  border-block-end-color:rgba(135,199,247,.2);
+  border-radius:0 0 18px 18px;
+  box-shadow:0 8px 28px rgba(0,8,20,.14);
+}
+.logo img{border:1px solid rgba(130,195,245,.22);box-shadow:0 4px 16px rgba(22,119,210,.18)}
+.logo-text{color:#c8e7ff;background:none;-webkit-text-fill-color:currentColor}
+.hero-headline{
+  background:linear-gradient(110deg,#e8f6ff 5%,#8bcaff 48%,#4b9de5 95%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;-webkit-text-fill-color:transparent;
+  font-weight:800;letter-spacing:-.025em;
+  text-shadow:0 8px 35px rgba(45,145,220,.12);
+}
+.hero-sub{color:var(--text-sub)}
+.search-wrap{max-width:620px}
+#searchInput{
+  background:rgba(15,43,72,.62);
+  border:1px solid rgba(117,185,237,.28);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 28px rgba(0,8,22,.12);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+[data-theme="light"] #searchInput{background:rgba(255,255,255,.72)}
+#searchInput:focus{border-color:#65baff;box-shadow:0 0 0 4px rgba(65,157,225,.13),0 12px 30px rgba(0,30,60,.12)}
+.tab{
+  border:1px solid rgba(112,183,236,.2);
+  border-radius:13px;
+  background:rgba(26,73,112,.28);
+  color:var(--tab-text);
+  font-weight:650;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.tab:hover{background:rgba(49,125,183,.24);border-color:rgba(119,196,250,.5)}
+.tab.active{
+  background:linear-gradient(135deg,#197acb,#12528e);
+  color:#fff;border-color:rgba(169,220,255,.55);
+  box-shadow:0 7px 22px rgba(13,103,180,.28),inset 0 1px 0 rgba(255,255,255,.2);
+}
+.card{
+  border:1px solid rgba(126,190,237,.2);
+  border-radius:18px;
+  background:linear-gradient(145deg,rgba(22,57,91,.72),rgba(9,30,53,.76));
+  box-shadow:0 10px 30px rgba(0,8,22,.22),inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+[data-theme="light"] .card{
+  background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(239,247,253,.82));
+  border-color:rgba(43,119,177,.17);
+}
+@media (hover:hover){
+  .card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(122,202,255,.58);
+    box-shadow:0 18px 42px rgba(0,12,30,.34),0 0 0 1px rgba(96,181,241,.08);
+  }
+}
+.category-badge{
+  background:rgba(5,24,44,.78);
+  color:#c9eaff;
+  border:1px solid rgba(133,202,248,.25);
+  border-radius:10px;
+  font-weight:650;
+  backdrop-filter:blur(12px);
+}
+.featured-badge{
+  background:linear-gradient(135deg,#d7efff,#7fc5fa);
+  color:#07345b;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:10px;
+}
+.btn-whatsapp{
+  background:linear-gradient(135deg,#1685d8,#10589b);
+  border:1px solid rgba(174,222,255,.28);
+  border-radius:12px;
+  color:#fff;
+  box-shadow:0 6px 18px rgba(10,100,175,.2),inset 0 1px 0 rgba(255,255,255,.17);
+}
+.btn-whatsapp:hover{filter:brightness(1.12);box-shadow:0 9px 24px rgba(10,115,195,.3)}
+.pg-btn{
+  background:rgba(28,78,119,.25);
+  border:1px solid rgba(119,187,237,.24);
+  border-radius:13px;
+  backdrop-filter:blur(10px);
+}
+.pg-btn:hover:not(:disabled){
+  background:linear-gradient(135deg,#197acb,#12528e);
+  color:#fff;border-color:rgba(166,219,255,.5);
+}
+#previewModal{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+#previewImage{border:1px solid rgba(153,211,250,.24);border-radius:16px}
+#closeModal{
+  background:rgba(8,30,53,.82);
+  border:1px solid rgba(130,195,240,.28);
+  backdrop-filter:blur(12px);
+}
+#scrollTop{
+  background:rgba(11,39,66,.78);
+  border-color:rgba(130,195,240,.3);
+  backdrop-filter:blur(14px);
+}
+footer{
+  border-block-start:1px solid rgba(126,190,237,.18);
+  background:rgba(5,19,35,.2);
+}
+footer a{color:#8dcaff}
+@media (max-width:600px){
+  #site-header{border-radius:0 0 14px 14px}
+  #hero{padding-top:30px}
+  #tabs-bar{justify-content:flex-start;padding-inline:14px}
+  .tab{min-height:40px;padding-inline:17px}
+  .card{border-radius:15px}
+}
