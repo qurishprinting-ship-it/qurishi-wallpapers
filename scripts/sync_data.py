@@ -69,10 +69,18 @@ def main():
         cat, id_ = k
         out.insert(0, {"id": id_, "title": f"{cat.capitalize()} {id_}", "category": cat}); seen.add(k)
 
-    # SAFETY: never silently wipe the catalogue (e.g. images/ missing in a partial checkout).
+    # SAFETY: allow balanced file renames (new files replace missing old IDs),
+    # but stop if a category has more missing records than replacement image files.
     dropped = [r for r in data if (r.get("category"), str(r.get("id"))) not in seen]
-    if dropped and not a.allow_drop and (not files or len(dropped) > max(5, len(data) // 5)):
-        print(f"ABORT: {len(dropped)} of {len(data)} records have no image file on disk "
+    dropped_by_cat = {}
+    new_by_cat = {}
+    for r in dropped:
+        dropped_by_cat[r.get("category")] = dropped_by_cat.get(r.get("category"), 0) + 1
+    for cat, _id in new:
+        new_by_cat[cat] = new_by_cat.get(cat, 0) + 1
+    unsafe_drop = any(count > new_by_cat.get(cat, 0) for cat, count in dropped_by_cat.items())
+    if dropped and not a.allow_drop and (not files or unsafe_drop):
+        print(f"ABORT: {len(dropped)} records have no matching image file, and there are not enough new files in the same categories to treat this as a rename "
               f"(found {len(files)} image files). data.json was NOT changed. "
               f"If this is intentional, re-run with --allow-drop.", file=sys.stderr)
         sys.exit(1)
