@@ -13,7 +13,7 @@ from PIL import Image, ImageOps
 
 BUILTIN_CATS = ("wall", "ceiling", "flat")
 EXTS = (".webp", ".jpg", ".jpeg", ".png")
-THUMB_W = 480
+THUMB_W = 480  # keep generated gallery previews lightweight
 
 
 def git_added_date(root, path):
