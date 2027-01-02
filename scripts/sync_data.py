@@ -26,7 +26,7 @@ def git_added_date(root, path):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--root", default="."); ap.add_argument("--allow-drop", action="store_true"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--root", default="."); ap.add_argument("--allow-drop", action="store_true"); ap.add_argument("--allow-drop-category", action="append", default=[], help="Allow removed records in a category whose old images were intentionally replaced"); a = ap.parse_args()
     root = a.root
     data_path = os.path.join(root, "data.json")
     try:
@@ -64,13 +64,18 @@ def main():
         if k in files and k not in seen:
             out.append(r); seen.add(k)
     new = [k for k in files if k not in seen]
-    # new files first (newest numbers first), like the old workflow's reverse sort
-    for k in sorted(new, key=lambda k: (int(k[1]) if k[1].isdigit() else -1), reverse=True):
+    # New files first, in natural filename order (C-82 before C-81, C-10 before C-9).
+    def natural_key(value):
+        import re
+        return [int(part) if part.isdigit() else part.lower() for part in re.split(r"(\\d+)", value)]
+    new_records = []
+    for k in sorted(new, key=lambda k: natural_key(k[1]), reverse=True):
         cat, id_ = k
-        out.insert(0, {"id": id_, "title": f"{cat.capitalize()} {id_}", "category": cat}); seen.add(k)
+        new_records.append({"id": id_, "title": f"{cat.capitalize()} {id_}", "category": cat})
+        seen.add(k)
+    out = new_records + out
 
-    # SAFETY: allow balanced file renames (new files replace missing old IDs),
-    # but stop if a category has more missing records than replacement image files.
+    # SAFETY: intentional category replacement can explicitly allow old records to be dropped.
     dropped = [r for r in data if (r.get("category"), str(r.get("id"))) not in seen]
     dropped_by_cat = {}
     new_by_cat = {}
@@ -78,11 +83,14 @@ def main():
         dropped_by_cat[r.get("category")] = dropped_by_cat.get(r.get("category"), 0) + 1
     for cat, _id in new:
         new_by_cat[cat] = new_by_cat.get(cat, 0) + 1
-    unsafe_drop = any(count > new_by_cat.get(cat, 0) for cat, count in dropped_by_cat.items())
-    if dropped and not a.allow_drop and (not files or unsafe_drop):
-        print(f"ABORT: {len(dropped)} records have no matching image file, and there are not enough new files in the same categories to treat this as a rename "
-              f"(found {len(files)} image files). data.json was NOT changed. "
-              f"If this is intentional, re-run with --allow-drop.", file=sys.stderr)
+    allowed = set(a.allow_drop_category)
+    unsafe_drop = any(
+        count > new_by_cat.get(cat, 0) and cat not in allowed
+        for cat, count in dropped_by_cat.items()
+    )
+    empty_allowed = [cat for cat in allowed if not any(k[0] == cat for k in files)]
+    if dropped and not a.allow_drop and (not files or unsafe_drop or empty_allowed):
+        print(f"ABORT: {len(dropped)} records have no matching image file; category replacement was not explicitly allowed or is empty. data.json was NOT changed.", file=sys.stderr)
         sys.exit(1)
 
     changed = 0
