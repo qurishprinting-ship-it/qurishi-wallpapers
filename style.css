@@ -316,3 +316,28 @@ footer a{color:#8dcaff}
   .tab{min-height:40px;padding-inline:17px}
   .card{border-radius:15px}
 }
+
+
+/* Final visibility fixes: retain the premium blue glass treatment over the site's theme boot layer. */
+body::before{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(28,125,207,.24),transparent 38%),
+    radial-gradient(ellipse at 88% 18%,rgba(50,157,232,.16),transparent 36%),
+    linear-gradient(145deg,#061426 0%,#091d35 52%,#07172b 100%);
+  opacity:1;
+}
+[data-theme="light"] body::before{
+  background:
+    radial-gradient(ellipse at 10% 0%,rgba(72,160,225,.18),transparent 38%),
+    radial-gradient(ellipse at 90% 12%,rgba(115,190,240,.16),transparent 35%),
+    linear-gradient(145deg,#edf6fd,#e5f0fa 55%,#f5f9fd);
+  opacity:1;
+}
+.card{
+  background:linear-gradient(145deg,rgba(22,57,91,.78),rgba(9,30,53,.84));
+  border-color:rgba(126,190,237,.28);
+  box-shadow:0 10px 30px rgba(0,8,22,.25),inset 0 1px 0 rgba(255,255,255,.06);
+}
+[data-theme="light"] .card{
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(239,247,253,.9));
+}
