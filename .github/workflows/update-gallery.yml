@@ -1,11 +1,11 @@
 name: Auto Update Gallery
 
-# Keeps data.json + thumbnails in sync when images are added/removed OUTSIDE the Admin panel
-# (e.g. dragged into GitHub by hand). It MERGES: existing titles, IDs and metadata are never overwritten.
+# Keeps data.json + thumbnails in sync when images or the sync script change.
 on:
   push:
     paths:
       - "images/**"
+      - "scripts/sync_data.py"
   workflow_dispatch:
 
 permissions:
