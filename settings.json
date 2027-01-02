@@ -1,7 +1,7 @@
 {
   "version": 1,
   "theme": {
-    "primary": "#7c3aed"
+    "primary": "#1677d2"
   },
   "categories": [
     {
@@ -41,5 +41,5 @@
       "builtin": true
     }
   ],
-  "updatedAt": "2026-11-09T09:29:28.781Z"
+  "updatedAt": "2027-01-02T08:54:09.821Z"
 }
